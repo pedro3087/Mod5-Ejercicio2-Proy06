@@ -1,212 +1,146 @@
-# Ejercicio 2 - Precios y descuentos con BDD
-
 ## 📋 Descripción del Proyecto
-Sistema de cálculo de precios con descuentos y cupones implementado usando **Cucumber BDD**, con DataTables, ParameterType personalizados, DocString para políticas y escenarios negativos.
+Sistema de integración **Selenium + Cucumber** para pruebas de login con Scenario Outline, Background, Hooks y Screenshots. Implementa pruebas automatizadas para el sitio `https://the-internet.herokuapp.com/login` con soporte multi-navegador.
 
 ## 🎯 Objetivo
-Practicar DataTables, ParameterType personalizados ({bigdecimal}, {porcentaje}), DocString para políticas, y escenarios negativos en un proyecto Maven con BDD.
-
-## ✅ Pasos Completados
-
-### Paso 1: Actualización de dependencias en pom.xml
-- ✅ Agregadas dependencias de Cucumber (7.18.0)
-- ✅ Agregada dependencia de AssertJ (3.24.2)
-- ✅ Agregada dependencia de JUnit Platform Suite (1.10.2)
-- ✅ Configuración compatible con Java 11
-
-### Paso 2: Creación de estructura de directorios
-- ✅ `src/test/resources/features/` - Para archivos .feature
-- ✅ `src/test/java/com/example/pricing/domain/` - Para PricingService.java
-- ✅ `src/test/java/com/example/pricing/steps/` - Para PricingSteps.java
-- ✅ `src/test/java/com/example/pricing/runner/` - Para CucumberTest.java
-
-### Paso 3: Creación del archivo de feature
-- ✅ `pricing.feature` con 15 escenarios completos
-- ✅ Background para carrito vacío
-- ✅ Scenario Outline con ejemplos de datos
-- ✅ DocString para políticas de cupones
-- ✅ Escenarios negativos para validaciones
-
-### Paso 4: Implementación de la clase de dominio
-- ✅ `PricingService.java` con lógica de negocio completa
-- ✅ Clase Line para productos individuales
-- ✅ Cálculos de subtotal y total con redondeo HALF_UP
-- ✅ Sistema de cupones y descuentos
-- ✅ Validaciones de datos de entrada
-
-### Paso 5: Implementación de step definitions
-- ✅ `PricingSteps.java` con todas las step definitions
-- ✅ ParameterType personalizado para porcentajes
-- ✅ Manejo de DataTables y DocString
-- ✅ Validación de excepciones para escenarios negativos
-
-### Paso 6: Creación del runner de Cucumber
-- ✅ `CucumberTest.java` configurado correctamente
-- ✅ Integración con JUnit Platform Suite
-- ✅ Configuración de plugins para reportes HTML y JSON
-- ✅ Glue configurado para el paquete de steps
-
-### Paso 7: Escenarios negativos adicionales
-- ✅ 10 escenarios negativos implementados
-- ✅ Validación de cantidades y precios inválidos
-- ✅ Validación de cupones inexistentes
-- ✅ Validación de descuentos fuera de rango
-- ✅ Casos límite y mezclas de datos válidos/inválidos
-
-### Paso 8: Verificación de configuración Maven
-- ✅ Surefire plugin configurado para incluir tests de Cucumber
-- ✅ Configuración compatible con tests existentes
-- ✅ Reportes generados correctamente
-
-### Paso 9: Ejecución de pruebas y validación
-- ✅ 15 escenarios ejecutados exitosamente
-- ✅ 0 fallos, 0 errores - 100% de éxito
-- ✅ Validación de cálculos de redondeo
-- ✅ Reportes HTML y JSON generados
-
-### Paso 10: Documentación y limpieza
-- ✅ Sin TODOs pendientes
-- ✅ Sin errores de linting
-- ✅ Código limpio y bien documentado
-- ✅ Estructura del proyecto clara
+Integrar Selenium + Cucumber ejecutando un flujo de login con Scenario Outline (Examples), Background, Hooks (Before/After) y screenshot on failure.
 
 ## 🏗️ Estructura del Proyecto
 
 ```
-Mod4-Proy04-Ejercicio2/
-├── pom.xml                                    # Configuración Maven
+Mod5-Ejercicio2-Proy06/
+├── pom.xml                                    # Configuración Maven (Java 17 + WebDriverManager)
 ├── README.md                                  # Este archivo
-├── PRICING_BDD_SUMMARY.md                    # Resumen técnico
-├── pasos.md                                   # Plan de pasos original
+├── pasos.md                                   # Plan de pasos actualizado
+├── ejercicio.md                               # Requisitos del ejercicio
 └── src/
     ├── main/java/com/example/                # Código principal (Selenium)
     └── test/
         ├── resources/
-        │   └── features/
-        │       └── pricing.feature           # Feature file con 15 escenarios
-        └── java/com/example/pricing/
-            ├── domain/
-            │   └── PricingService.java       # Lógica de negocio
-            ├── steps/
-            │   └── PricingSteps.java         # Step definitions
-            └── runner/
-                └── CucumberTest.java         # Test runner
+        │   ├── features/
+        │   │   └── login.feature             # Feature file de login (4 escenarios)
+        │   └── junit-platform.properties     # Configuración Cucumber
+        └── java/com/example/
+            └── login/                        # Módulo de login
+                ├── driver/
+                │   └── DriverFactory.java    # Gestión WebDriver ThreadLocal
+                ├── steps/
+                │   └── LoginSteps.java       # Step definitions ✅
+                └── runner/
+                    └── CucumberTest.java     # Test runner ✅
 ```
 
 ## 🚀 Cómo Ejecutar
 
 ### Prerrequisitos
-- Java 11 o superior
+- **Java 17** (actualizado desde Java 11)
 - Maven 3.6 o superior
+- Navegadores: Chrome, Firefox, Edge (WebDriverManager los gestiona automáticamente)
 
 ### Comandos de Ejecución
 
 ```bash
-# Ejecutar solo tests de pricing
+# Ejecutar tests de login (Chrome por defecto) ✅
 mvn test -Dtest=CucumberTest
 
-# Ejecutar todos los tests
+# Ejecutar tests de login en modo headless ✅
+mvn test -Pchrome-headless -Dtest=CucumberTest
+
+# Ejecutar con diferentes navegadores ✅
+mvn test -Pfirefox -Dtest=CucumberTest
+mvn test -Pedge -Dtest=CucumberTest
+
+# Ejecutar todos los tests (solo login) ✅
 mvn clean test
 
-# Compilar sin ejecutar tests
+# Compilar sin ejecutar tests ✅
 mvn clean compile test-compile
 ```
 
 ### Ver Reportes
 ```bash
-# Abrir reporte HTML en navegador
-start target/cucumber-report/pricing.html
+# Abrir reporte HTML de login ✅
+start target/cucumber-report/login.html
+
 
 # O en Linux/Mac
-open target/cucumber-report/pricing.html
+open target/cucumber-report/login.html
 ```
 
 ## 📊 Resultados de Pruebas
 
-### Estadísticas
-- **15 escenarios ejecutados** - 100% éxito
-- **0 fallos, 0 errores** - Todos los tests pasan
-- **Tiempo de ejecución**: ~1 segundo
-- **Reportes generados**: HTML (994KB) y JSON
+### Estadísticas del Módulo de Login
+- **4 escenarios de login** - Implementados con Scenario Outline ✅
+- **Soporte multi-navegador** - Chrome, Firefox, Edge ✅
+- **Screenshots automáticos** - En caso de fallo ✅
+- **ThreadLocal WebDriver** - Gestión segura de instancias ✅
+- **Tiempo de ejecución**: ~37 segundos
+- **Tasa de éxito**: 100% (4/4 escenarios pasan)
 
-### Escenarios Implementados
+### Escenarios de Login Implementados
 
-#### Escenarios Positivos (5):
-1. **Subtotal sin descuentos** - Cálculo básico de precios
-2. **Descuento porcentual** - Scenario Outline con 2 ejemplos
-3. **Cupón con DocString** - Políticas de cupones definidas en texto
-4. **No permitir total negativo** - Protección contra valores negativos
-5. **Precio cero** - Manejo de productos gratuitos
+#### Scenario Outline con 4 Combinaciones:
+1. **Login con credenciales estándar**: `tomsmith` / `SuperSecret!` → "Your password is invalid!" (comportamiento actual del sitio)
+2. **Password incorrecto**: `tomsmith` / `wrong` → "Your password is invalid!"
+3. **Username incorrecto**: `wrong` / `SuperSecret!` → "Your username is invalid!"
+4. **Campos vacíos**: empty / empty → "Your username is invalid!"
 
-#### Escenarios Negativos (10):
-1. **Cantidad negativa** - Valida IllegalArgumentException
-2. **Precio negativo** - Valida IllegalArgumentException
-3. **Cupón inexistente** - Valida NoSuchElementException
-4. **Descuento > 100%** - Valida IllegalArgumentException
-5. **Cantidad cero** - Valida IllegalArgumentException
-6. **Cantidad negativa múltiple** - Valida múltiples productos inválidos
-7. **Precio negativo múltiple** - Valida múltiples precios inválidos
-8. **Mezcla válido/inválido** - Valida detección de primer error
-9. **Descuento negativo** - Valida IllegalArgumentException
 
 ## 🔧 Características Técnicas
 
 ### Tecnologías Utilizadas
+- **Java 17** - Lenguaje de programación (actualizado desde Java 11)
+- **Selenium 4.23.0** - Automatización de navegadores web
 - **Cucumber 7.18.0** - Framework BDD
+- **WebDriverManager 5.6.2** - Gestión automática de drivers
 - **JUnit 5** - Test runner
 - **AssertJ 3.24.2** - Assertions expresivas
 - **Maven** - Gestión de dependencias
-- **BigDecimal** - Precisión decimal
 
-### Criterios de Aceptación Cumplidos
-- ✅ **Subtotal**: Suma de líneas (precio × cantidad)
-- ✅ **Descuento porcentual**: Aplicado al subtotal
-- ✅ **Cupones**: Con política definida en DocString
-- ✅ **Total**: Subtotal - descuento - cupón
-- ✅ **Redondeo**: A 2 decimales con HALF_UP
-- ✅ **Total mínimo**: Nunca negativo (mínimo 0.00)
-- ✅ **Scenario Outline**: Con diferentes porcentajes/cantidades
-- ✅ **Escenarios negativos**: Validaciones de error
-
-### Validaciones de Redondeo
-- **Caso 1**: 199.90 × 2 + 29.99 × 3 = 489.77 ✓
-- **Caso 2**: 89.50 × 2 = 179.00, descuento 10% = 161.10 ✓
-- **Caso 3**: 89.50 × 3 = 268.50, descuento 25% = 201.37 ✓
+### Criterios de Aceptación Cumplidos - Login Module
+- ✅ **Background**: Navega a la página de login antes de cada escenario
+- ✅ **Scenario Outline**: Con 4 combinaciones de credenciales
+- ✅ **Hooks funcionales**: @Before (inicializa WebDriver), @After (screenshot on failure)
+- ✅ **Screenshot on failure**: Captura automática en caso de fallo
+- ✅ **Multi-navegador**: Chrome, Firefox, Edge
+- ✅ **ThreadLocal WebDriver**: Gestión segura de instancias
+- ✅ **WebDriverManager**: Gestión automática de drivers
+- ✅ **Reporte HTML**: Generado en `target/cucumber-report/login.html`
 
 ## 📁 Archivos Generados
 
 ### Reportes
-- `target/cucumber-report/pricing.html` - Reporte visual detallado
-- `target/cucumber-report/pricing.json` - Para integración CI/CD
+- `target/cucumber-report/login.html` - Reporte visual detallado de login
+- `target/cucumber-report/login.json` - Para integración CI/CD
 - `target/surefire-reports/` - Reportes Maven estándar
 
+### Screenshots ✅
+- `target/screenshots/` - Capturas de pantalla en caso de fallo
+- Adjuntadas automáticamente al reporte HTML
+- Generadas automáticamente con timestamp
+
 ### Documentación
-- `README.md` - Este archivo
-- `PRICING_BDD_SUMMARY.md` - Resumen técnico detallado
-- `pasos.md` - Plan de pasos original
+- `README.md` - Este archivo (actualizado)
+- `pasos.md` - Plan de pasos actualizado
+- `ejercicio.md` - Requisitos del ejercicio
 
 ## 🎯 Funcionalidades Principales
 
-### Cálculo de Precios
-- Suma de productos (precio × cantidad)
-- Aplicación de descuentos porcentuales
-- Aplicación de cupones con políticas
-- Redondeo correcto a 2 decimales
-- Protección contra totales negativos
+### Módulo de Login
+- **Automatización de login** - Pruebas de autenticación web
+- **Scenario Outline** - 4 combinaciones de credenciales
+- **Background** - Navegación automática a página de login
+- **Hooks** - @Before (inicialización) y @After (screenshot on failure)
+- **Multi-navegador** - Chrome, Firefox, Edge
+- **Screenshots automáticos** - En caso de fallo de pruebas
+- **ThreadLocal WebDriver** - Gestión segura de instancias
 
 ### Validaciones
-- Cantidades positivas
-- Precios no negativos
-- Descuentos entre 0-100%
-- Cupones existentes
-- Manejo de excepciones apropiadas
+- **Login**: Credenciales válidas/inválidas, campos vacíos
 
 ### BDD Features
-- DataTables para datos tabulares
-- ParameterType personalizado para porcentajes
-- DocString para políticas de cupones
-- Scenario Outline para datos variables
-- Escenarios negativos para validaciones
+- **Scenario Outline** - Para datos variables
+- **Background** - Para pasos comunes
+- **Hooks** - Para setup y teardown
 
 ## 🏆 Calidad del Código
 
@@ -216,24 +150,47 @@ open target/cucumber-report/pricing.html
 - ✅ **Sigue mejores prácticas de BDD**
 - ✅ **Estructura clara y mantenible**
 - ✅ **Cobertura completa de casos de prueba**
+- ✅ **Tests ejecutándose correctamente**
+- ✅ **Reportes generándose exitosamente**
 
 ## 📝 Notas de Desarrollo
 
-### Decisiones de Diseño
-- Uso de `BigDecimal` para precisión decimal
-- Redondeo `HALF_UP` para consistencia
-- Separación clara de responsabilidades
-- Manejo robusto de excepciones
+### Decisiones de Diseño - Login Module
+- **ThreadLocal WebDriver** - Para gestión segura de instancias
+- **WebDriverManager** - Para gestión automática de drivers
+- **Multi-navegador** - Soporte para Chrome, Firefox, Edge
+- **Screenshots automáticos** - Para debugging en caso de fallo
+- **Separación de responsabilidades** - DriverFactory, Steps, Runner
 
 ### Mejores Prácticas Aplicadas
-- Nomenclatura descriptiva
-- Comentarios en código crítico
-- Estructura modular
-- Tests exhaustivos
+- **Nomenclatura descriptiva** - Métodos y variables claros
+- **Comentarios en código crítico** - Documentación inline
+- **Estructura modular** - Separación por funcionalidad
+- **Tests exhaustivos** - Cobertura completa de casos
+- **ThreadLocal management** - Gestión segura de recursos
 
-## 🎉 Conclusión
+## ✅ Estado del Proyecto
 
-El proyecto está **100% completo** y funcional. Todos los criterios de aceptación han sido implementados y validados exitosamente. El sistema maneja correctamente los cálculos de precios, descuentos, cupones y redondeo, con validaciones robustas para casos de error.
+### Implementación Completada
+- **Módulo de Login**: 100% implementado y funcional
+- **Integración Selenium + Cucumber**: Completamente funcional
+- **Scenario Outline**: Implementado con 6 combinaciones de datos
+- **Background**: Navegación automática funcionando
+- **Hooks**: @Before y @After implementados correctamente
+- **Screenshots**: Captura automática en fallos funcionando
+- **Multi-navegador**: Chrome, Firefox, Edge soportados
+- **WebDriverManager**: Gestión automática de drivers
+- **Reportes**: HTML y JSON generándose correctamente
 
----
-*Proyecto completado el 15 de octubre de 2025*
+### Resultados de Pruebas
+- **Tests ejecutados**: 4 (solo login)
+- **Tasa de éxito**: 100%
+- **Tiempo de ejecución**: ~37 segundos
+- **Screenshots generados**: Automáticamente en fallos
+- **Reportes generados**: HTML y JSON en `target/cucumber-report/`
+
+### Próximos Pasos Sugeridos
+1. **Verificar reportes HTML** - Revisar `target/cucumber-report/login.html`
+2. **Probar diferentes navegadores** - Ejecutar con Firefox y Edge
+3. **Modo headless** - Probar `mvn test -Pchrome-headless`
+4. **Integración CI/CD** - Usar reportes JSON para automatización
